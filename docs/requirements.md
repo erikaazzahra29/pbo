@@ -8,7 +8,7 @@ Program menyediakan produk kantin contoh dengan kode, nama, harga satuan, dan je
 
 ### FR-02 — Hierarki produk dan polymorphism
 
-`Produk` menjadi superclass abstrak yang menyimpan dan memvalidasi kode, nama, dan harga. Program menyediakan sekurangnya empat subclass: `Makanan`, `Minuman`, `Camilan`, dan `PaketKantin`. Masing-masing mengimplementasikan `hitung_harga(jumlah)`. Kode checkout menghitung seluruh item dengan satu loop pemanggilan method tersebut, tanpa `if/elif` berdasarkan tipe produk.
+`Produk` menjadi superclass yang menyimpan dan memvalidasi kode, nama, dan harga. Program menyediakan sekurangnya empat subclass: `Makanan`, `Minuman`, `Camilan`, dan `PaketKantin`. Masing-masing mengimplementasikan `hitung_harga(jumlah)`. Kode checkout menghitung harga melalui method tersebut tanpa `if/elif` berdasarkan tipe produk.
 
 ### FR-03 — Validasi item
 
@@ -44,10 +44,6 @@ Transfer dan e-wallet memproses nominal tanpa biaya tambahan. Kartu menambahkan 
 
 Ringkasan mencakup rincian produk, jumlah, harga akhir tiap baris, subtotal, strategi dan nilai diskon, total setelah diskon, metode pembayaran, biaya kartu jika ada, dan nominal pembayaran akhir.
 
-### FR-10 — Demonstrasi MRO dan composition
-
-Program menyediakan contoh kecil multiple inheritance dengan mixin `DapatDicetak` dan `DapatDiekspor`, class `LaporanPesanan`, pemanggilan kooperatif `super()`, serta cara melihat `LaporanPesanan.mro()`. Strategi diskon tetap dipasang ke `Pesanan` melalui composition, bukan inheritance.
-
 ## 2. Aturan Harga Demo
 
 PDF tidak menetapkan formula harga kantin per subclass. Implementasi memakai default yang eksplisit berikut; formula ini dapat diganti tanpa mengubah checkout polymorphic:
@@ -67,17 +63,16 @@ Diskon produk camilan masuk ke perhitungan harga item sebelum subtotal pesanan. 
 - Perhitungan uang memakai integer Rupiah, bukan floating point.
 - Input tidak valid ditangani tanpa traceback yang tidak informatif.
 - Logika domain dipisahkan dari interaksi terminal agar class dapat digunakan langsung.
-- Tidak ada dependency runtime pihak ketiga; `uv` digunakan untuk environment, lockfile, dan entry point.
-- Versi Python mengikuti `requires-python` di `pyproject.toml`.
+- Program hanya memakai standard library Python dan dijalankan melalui entry point `uv`.
+- Versi Python mengikuti `requires-python` pada `pyproject.toml`.
 
 ## 4. Antarmuka Domain
 
-- `Produk(kode, nama, harga)`; abstraksi method `hitung_harga(jumlah) -> int`.
+- `Produk(kode, nama, harga)`; method `hitung_harga(jumlah)` menjadi kontrak bagi subclass.
 - `Pesanan(strategi_diskon)`; menyimpan item dan strategi sebagai komposisi, serta menyediakan tambah item, ganti strategi, subtotal, diskon, dan total.
 - `StrategiDiskon.hitung_diskon(subtotal) -> int`.
 - `Pembayaran.bayar(nominal) -> hasil`; implementasi transfer, e-wallet, dan kartu.
 - `PembayaranFactory.buat(metode) -> Pembayaran`.
-- `LaporanPesanan` menunjukkan mixin/multiple inheritance dan MRO secara terisolasi dari checkout.
 
 ## 5. Kriteria Penerimaan
 
@@ -90,8 +85,7 @@ Diskon produk camilan masuk ke perhitungan harga item sebelum subtotal pesanan. 
 7. Factory membuat masing-masing metode pembayaran; metode yang tidak dikenal ditolak.
 8. Pembayaran kartu pada nominal Rp100.000 menampilkan biaya Rp2.000 dan total beban Rp102.000; transfer/e-wallet tetap Rp100.000.
 9. Harga nonpositif, jumlah nonpositif, atau jumlah bukan integer ditolak.
-10. Demo MRO memperlihatkan urutan class dan alur `super()`; `LaporanPesanan` menggunakan dua mixin berbeda.
-11. Ringkasan menampilkan rincian, subtotal, diskon, total, metode dan nominal pembayaran.
+10. Ringkasan menampilkan rincian, subtotal, diskon, total, metode dan nominal pembayaran.
 
 ## 6. `uv` dan Cara Menjalankan
 
@@ -100,7 +94,7 @@ uv sync
 uv run pbo
 ```
 
-Dependencies runtime tetap kosong pada MVP. Jika dependency baru memang diperlukan, tambahkan menggunakan `uv add <paket>`; dependency pengembangan menggunakan `uv add --dev <paket>`. Simpan `uv.lock` di version control.
+Dependencies runtime tetap kosong pada MVP. Simpan `uv.lock` di version control.
 
 ## 7. Di Luar Cakupan
 

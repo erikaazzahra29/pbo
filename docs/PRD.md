@@ -2,7 +2,7 @@
 
 ## Ringkasan
 
-Aplikasi CLI untuk membuat ringkasan pesanan kantin dengan beberapa jenis produk, strategi diskon yang dapat diganti, dan metode pembayaran yang dibuat melalui factory. Proyek ini menerapkan materi Modul Praktikum PBO Pertemuan 10: inheritance, overriding, polymorphism, composition, Strategy Pattern, Factory Pattern, serta pengantar multiple inheritance dan MRO.
+Aplikasi CLI untuk membuat ringkasan pesanan kantin dengan beberapa jenis produk, strategi diskon yang dapat diganti, dan metode pembayaran yang dibuat melalui factory. Proyek ini menerapkan inheritance, overriding, polymorphism, composition, Strategy Pattern, dan Factory Pattern.
 
 ## Masalah dan Tujuan
 
@@ -14,7 +14,7 @@ Tujuan MVP:
 - Memilih dan mengganti strategi diskon tanpa mengubah class `Pesanan`.
 - Membuat metode pembayaran melalui `PembayaranFactory`, bukan dengan percabangan di program utama.
 - Memvalidasi harga, jumlah, diskon, dan metode pembayaran serta menampilkan ringkasan pesanan.
-- Menunjukkan composition untuk strategi pesanan dan contoh multiple inheritance/MRO yang kooperatif.
+- Menghubungkan pesanan dengan strategi diskon melalui composition.
 
 ## Pengguna
 
@@ -31,7 +31,6 @@ Tujuan MVP:
 - Tiga metode pembayaran: transfer, e-wallet, dan kartu; pembayaran dipilih melalui factory.
 - Ringkasan subtotal, nilai/persentase diskon, total setelah diskon, metode, biaya tambahan bila ada, dan hasil pembayaran.
 - Validasi input dan pesan kesalahan yang mudah dipahami.
-- Demonstrasi MRO melalui mixin kemampuan yang memiliki tanggung jawab berbeda.
 
 ### Tidak termasuk
 
@@ -72,10 +71,8 @@ Tujuan MVP:
 
 Modul menentukan arsitektur dan strategi, tetapi tidak menetapkan formula harga khusus untuk kategori kantin atau biaya kartu. Untuk membuat demo konkret, MVP menetapkan: makanan memakai harga satuan; minuman menambahkan biaya kemasan Rp1.000 per item; camilan mendapat potongan harga item 5% jika jumlah minimal tiga; paket kantin memakai harga paket per unit. Kartu menambahkan biaya layanan 2%. Angka-angka ini adalah asumsi contoh yang dapat diubah, bukan kebijakan resmi kantin.
 
-Untuk contoh MRO, `DapatDicetak` dan `DapatDiekspor` merupakan mixin kemampuan yang berbeda. `LaporanPesanan` mewarisi keduanya dan menggunakan `super()` secara kooperatif; contoh tersebut bersifat edukatif dan tidak menjadi ketergantungan alur checkout.
-
 ## Project Management
 
-- Python project dan dependency dikelola dengan `uv`; MVP tidak memerlukan dependency runtime pihak ketiga.
-- Jalankan `uv sync` untuk menyiapkan environment dan `uv run pbo` untuk memulai CLI.
-- Lockfile `uv.lock` dicatat agar resolusi dependency dapat direproduksi.
+- Program menggunakan standard library Python tanpa dependency runtime pihak ketiga.
+- Jalankan `uv sync`, lalu `uv run pbo` untuk memulai CLI.
+- Simpan `uv.lock` agar resolusi dependency dapat direproduksi.
